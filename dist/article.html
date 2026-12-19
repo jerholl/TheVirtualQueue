@@ -40,7 +40,7 @@
         gtag('config', 'G-JV371BN1QG');
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6558245674049763" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="/main.css">
+    <link rel="stylesheet" href="/main.css?v=2">
 </head>
 <body class="page-article">
     <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -122,7 +122,7 @@
     </section>
 
     <footer></footer>
-    <script src="/global.js"></script>
+    <script src="/global.js?v=2"></script>
     <script type="module">
         import { createClient } from 'https://esm.sh/@sanity/client';
         const client = createClient({ projectId: '8qrlygx8', dataset: 'production', useCdn: true, apiVersion: '2024-02-24' });
@@ -227,7 +227,7 @@
                     `*[_type == "post" && slug.current != $id] | order(coalesce(publishedAt, _createdAt) desc)[0...3] {
                         "id": slug.current,
                         title,
-                        "excerpt": pt::text(body)[0..180],
+                        "excerpt": pt::text(body),
                         "image": mainImage.asset->url,
                         "category": categories[0]->title,
                         "date": coalesce(publishedAt, _createdAt)
@@ -256,7 +256,7 @@
                 const story = await client.fetch(
                     `*[_type == "post" && slug.current == $id][0]{
                         title,
-                        "excerpt": pt::text(body)[0..200],
+                        "excerpt": pt::text(body),
                         "plainText": pt::text(body),
                         "image": mainImage.asset->url,
                         "category": categories[0]->title,

@@ -6,7 +6,7 @@ const SANITY_API = `https://${SANITY_PROJECT}.api.sanity.io/v2024-02-24/data/que
 const GROQ_QUERY = `*[_type == "post"] | order(coalesce(publishedAt, _createdAt) desc)[0...50] {
   "id": slug.current,
   title,
-  "excerpt": pt::text(body)[0..300],
+  "excerpt": pt::text(body),
   "image": mainImage.asset->url,
   "category": categories[0]->title,
   "date": coalesce(publishedAt, _createdAt)
@@ -37,7 +37,7 @@ async function buildRssFeed() {
   const items = posts.map((p) => {
     const link = `${SITE_URL}/article?id=${encodeURIComponent(p.id || '')}`
     const pubDate = toRfc822(p.date)
-    const desc = escapeXml((p.excerpt || '').trim())
+    const desc = escapeXml((p.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 300))
     const img = p.image ? `<enclosure url="${escapeXml(p.image)}" type="image/jpeg" />` : ''
     return `  <item>
     <title>${escapeXml(p.title)}</title>

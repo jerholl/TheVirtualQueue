@@ -38,12 +38,26 @@
       .replace(/'/g, '&#39;');
   }
 
+  const OTHER_CATS = [
+    'other',
+    'adventureland',
+    'six flags',
+    'sea world',
+    'seaworld',
+    'busch gardens',
+    'legoland',
+    'cedar',
+    'otherland',
+    'other resorts'
+  ];
+
   function categorySlug(category) {
     if (!category) return 'default';
     const c = String(category).trim().toLowerCase();
     if (DISNEY_CATS.some((k) => c.includes(k))) return 'disney';
     if (UNIVERSAL_CATS.some((k) => c.includes(k))) return 'universal';
-    return 'other';
+    if (OTHER_CATS.some((k) => c.includes(k))) return 'other';
+    return 'default';
   }
 
   function formatDate(dateStr, style = 'short') {
@@ -313,7 +327,7 @@
         <div class="featured-card-body">
           <span class="featured-card-tag" data-cat="${catAttr}">${escapeHtml(cat)}</span>
           <h3>${title}</h3>
-          <p>${excerpt}</p>
+          ${excerpt ? `<p>${excerpt}</p>` : ''}
           <div class="featured-card-meta">
             <span class="featured-card-date">${formatDate(a.date)}</span>
             <span class="read-arrow" aria-hidden="true">Read &rarr;</span>
