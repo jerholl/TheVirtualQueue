@@ -1,12 +1,12 @@
                                                    
-import { renderMerchArtwork } from '../utils/art.js';
+import { renderMerchArtwork } from '../utils/art.js?v=76eb7d8e';
 import {
   escapeHtml,
   formatMoney,
   getAllocationPct,
   getFulfillmentLabel,
   getStatusClass
-} from '../utils/format.js';
+} from '../utils/format.js?v=76eb7d8e';
 
 export function renderProductModal(
   drop                  ,

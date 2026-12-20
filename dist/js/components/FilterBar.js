@@ -1,6 +1,6 @@
-import { DROP_FORMATS, STORE_BANNERS } from '../data/merchDrops.js';
+import { DROP_FORMATS, STORE_BANNERS } from '../data/merchDrops.js?v=76eb7d8e';
                                                      
-import { escapeHtml } from '../utils/format.js';
+import { escapeHtml } from '../utils/format.js?v=76eb7d8e';
 
 const AVAILABILITY_OPTIONS = [
   'All',

@@ -1,5 +1,5 @@
                                                    
-import { renderDropCard } from './DropCard.js';
+import { renderDropCard } from './DropCard.js?v=76eb7d8e';
 
 export function renderArchiveShelf(archivedDrops             )         {
   return `

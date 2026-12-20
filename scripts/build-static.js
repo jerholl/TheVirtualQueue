@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const crypto = require('crypto')
 const nodeModule = require('node:module')
 
 const stripTypeScriptTypes =
@@ -79,7 +80,25 @@ function copyRootImages() {
   return copied
 }
 
-function compileTypeScriptTree(dir, targetDir, rel = '') {
+function computeSrcHash(dir) {
+  const hash = crypto.createHash('sha256')
+  function walk(current) {
+    if (!fs.existsSync(current)) return
+    const entries = fs.readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
+    for (const entry of entries) {
+      const full = path.join(current, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else if (entry.isFile()) {
+        hash.update(path.relative(dir, full))
+        hash.update(fs.readFileSync(full))
+      }
+    }
+  }
+  walk(dir)
+  return hash.digest('hex').slice(0, 8)
+}
+
+function compileTypeScriptTree(dir, targetDir, versionTag, rel = '') {
   let compiled = 0
   if (!fs.existsSync(dir)) return compiled
 
@@ -89,20 +108,29 @@ function compileTypeScriptTree(dir, targetDir, rel = '') {
     const relPath = path.join(rel, entry.name)
 
     if (entry.isDirectory()) {
-      compiled += compileTypeScriptTree(fullPath, targetDir, relPath)
+      compiled += compileTypeScriptTree(fullPath, targetDir, versionTag, relPath)
       continue
     }
 
     if (!entry.name.endsWith('.ts') || entry.name.endsWith('.d.ts')) continue
     const raw = fs.readFileSync(fullPath, 'utf8')
     let stripped = stripTypeScriptTypes(raw, { mode: 'strip', sourceUrl: relPath })
-    stripped = stripped.replace(/(from\s+['"])(\.\.?\/[^'"]+)\.ts(['"])/g, '$1$2.js$3')
+    stripped = stripped.replace(/(from\s+['"])(\.\.?\/[^'"]+)\.ts(['"])/g, `$1$2.js?v=${versionTag}$3`)
     const outPath = path.join(targetDir, relPath.replace(/\.ts$/, '.js'))
     fs.mkdirSync(path.dirname(outPath), { recursive: true })
     fs.writeFileSync(outPath, stripped, 'utf8')
     compiled += 1
   }
   return compiled
+}
+
+function stampIndexAssetVersions(versionTag) {
+  const indexPath = path.join(rootDir, 'index.html')
+  if (!fs.existsSync(indexPath)) return
+  let html = fs.readFileSync(indexPath, 'utf8')
+  html = html.replace(/\/storefront\.css(?:\?v=[^"']+)?/g, `/storefront.css?v=${versionTag}`)
+  html = html.replace(/\/js\/main\.js(?:\?v=[^"']+)?/g, `/js/main.js?v=${versionTag}`)
+  fs.writeFileSync(indexPath, html, 'utf8')
 }
 
 function copyDirRecursive(src, dest) {
@@ -141,12 +169,15 @@ function syncStorefrontStyles() {
 function run() {
   const savedFeedXml = preserveExistingFeedXml()
 
-  // Compile TS into root js/ when running on Node 24+ so every host/Node version has prebuilt JS
+  // Compile TS into root js/ with content-hash cache-busting on every ES module import
   let jsCount = 0
+  let versionTag = ''
   if (stripTypeScriptTypes && fs.existsSync(srcDir)) {
+    versionTag = computeSrcHash(srcDir)
     fs.rmSync(rootJsDir, { recursive: true, force: true })
     fs.mkdirSync(rootJsDir, { recursive: true })
-    jsCount = compileTypeScriptTree(srcDir, rootJsDir)
+    jsCount = compileTypeScriptTree(srcDir, rootJsDir, versionTag)
+    stampIndexAssetVersions(versionTag)
   }
 
   cleanDist()

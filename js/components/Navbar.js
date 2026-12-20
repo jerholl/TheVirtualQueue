@@ -1,5 +1,5 @@
-import { DROP_FORMATS } from '../data/merchDrops.js';
-import { escapeHtml, formatMoney } from '../utils/format.js';
+import { DROP_FORMATS } from '../data/merchDrops.js?v=76eb7d8e';
+import { escapeHtml, formatMoney } from '../utils/format.js?v=76eb7d8e';
 
 export function renderNavbar(cartCount        , subtotalCents        , searchValue = '')         {
   return `

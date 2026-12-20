@@ -1,4 +1,4 @@
-import { CHECKOUT_CONFIG } from '../config/checkout.js';
+import { CHECKOUT_CONFIG } from '../config/checkout.js?v=76eb7d8e';
                                                                                                                 
 
 const CART_STORAGE_KEY = 'vq-queue-bag-v1';
