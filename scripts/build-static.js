@@ -1,9 +1,15 @@
 const fs = require('fs')
 const path = require('path')
-const { stripTypeScriptTypes } = require('node:module')
+const nodeModule = require('node:module')
+
+const stripTypeScriptTypes =
+  typeof nodeModule.stripTypeScriptTypes === 'function'
+    ? nodeModule.stripTypeScriptTypes
+    : null
 
 const rootDir = process.cwd()
 const srcDir = path.join(rootDir, 'src')
+const rootJsDir = path.join(rootDir, 'js')
 const distDir = path.join(rootDir, 'dist')
 const distJsDir = path.join(distDir, 'js')
 
@@ -18,6 +24,7 @@ const rootFiles = [
   'legal.html',
   'global.js',
   'main.css',
+  'storefront.css',
   'sitemap.xml',
   'robots.txt',
   'CNAME',
@@ -72,7 +79,7 @@ function copyRootImages() {
   return copied
 }
 
-function compileTypeScriptTree(dir, rel = '') {
+function compileTypeScriptTree(dir, targetDir, rel = '') {
   let compiled = 0
   if (!fs.existsSync(dir)) return compiled
 
@@ -82,18 +89,15 @@ function compileTypeScriptTree(dir, rel = '') {
     const relPath = path.join(rel, entry.name)
 
     if (entry.isDirectory()) {
-      compiled += compileTypeScriptTree(fullPath, relPath)
+      compiled += compileTypeScriptTree(fullPath, targetDir, relPath)
       continue
     }
 
     if (!entry.name.endsWith('.ts') || entry.name.endsWith('.d.ts')) continue
-    // Skip pure type-only modules that emit empty JS
     const raw = fs.readFileSync(fullPath, 'utf8')
     let stripped = stripTypeScriptTypes(raw, { mode: 'strip', sourceUrl: relPath })
-    // Rewrite relative .ts import specifiers to .js for native browser ESM
     stripped = stripped.replace(/(from\s+['"])(\.\.?\/[^'"]+)\.ts(['"])/g, '$1$2.js$3')
-    // Remove leftover import-type lines that collapse to whitespace (safe)
-    const outPath = path.join(distJsDir, relPath.replace(/\.ts$/, '.js'))
+    const outPath = path.join(targetDir, relPath.replace(/\.ts$/, '.js'))
     fs.mkdirSync(path.dirname(outPath), { recursive: true })
     fs.writeFileSync(outPath, stripped, 'utf8')
     compiled += 1
@@ -101,10 +105,34 @@ function compileTypeScriptTree(dir, rel = '') {
   return compiled
 }
 
-function copyStorefrontStyles() {
+function copyDirRecursive(src, dest) {
+  let copied = 0
+  if (!fs.existsSync(src)) return copied
+  fs.mkdirSync(dest, { recursive: true })
+  const entries = fs.readdirSync(src, { withFileTypes: true })
+  for (const entry of entries) {
+    const srcPath = path.join(src, entry.name)
+    const destPath = path.join(dest, entry.name)
+    if (entry.isDirectory()) {
+      copied += copyDirRecursive(srcPath, destPath)
+    } else if (entry.isFile()) {
+      fs.copyFileSync(srcPath, destPath)
+      copied += 1
+    }
+  }
+  return copied
+}
+
+function syncStorefrontStyles() {
   const srcCss = path.join(srcDir, 'styles', 'storefront.css')
+  const rootCss = path.join(rootDir, 'storefront.css')
   if (fs.existsSync(srcCss)) {
+    fs.copyFileSync(srcCss, rootCss)
     fs.copyFileSync(srcCss, path.join(distDir, 'storefront.css'))
+    return 1
+  }
+  if (fs.existsSync(rootCss)) {
+    fs.copyFileSync(rootCss, path.join(distDir, 'storefront.css'))
     return 1
   }
   return 0
@@ -112,6 +140,15 @@ function copyStorefrontStyles() {
 
 function run() {
   const savedFeedXml = preserveExistingFeedXml()
+
+  // Compile TS into root js/ when running on Node 24+ so every host/Node version has prebuilt JS
+  let jsCount = 0
+  if (stripTypeScriptTypes && fs.existsSync(srcDir)) {
+    fs.rmSync(rootJsDir, { recursive: true, force: true })
+    fs.mkdirSync(rootJsDir, { recursive: true })
+    jsCount = compileTypeScriptTree(srcDir, rootJsDir)
+  }
+
   cleanDist()
 
   let copiedFiles = 0
@@ -124,10 +161,13 @@ function run() {
   }
 
   copiedFiles += copyRootImages()
-  copiedFiles += copyStorefrontStyles()
-  const compiledTs = compileTypeScriptTree(srcDir)
+  copiedFiles += syncStorefrontStyles()
 
-  console.log(`Storefront build complete. Copied ${copiedFiles} assets and compiled ${compiledTs} TypeScript modules to dist/.`)
+  const distJsCount = copyDirRecursive(rootJsDir, distJsDir)
+
+  console.log(
+    `Storefront build complete. Copied ${copiedFiles} assets and synced ${distJsCount} JS modules to dist/ (TS compiled: ${jsCount}).`
+  )
 }
 
 run()
