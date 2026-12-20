@@ -16,20 +16,20 @@ export function renderBannersStrip(activeBanner: string): string {
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="section-kicker">BANNERS &amp; LABELS</span>
-            <h2 class="section-title">Shop by Studio Gate</h2>
+            <h2 class="section-title">Shop by Studio Banner</h2>
+            <p class="section-sub">Browse drops across every label in the Immortal Vault network.</p>
           </div>
           ${
             activeBanner !== 'All'
-              ? `<button type="button" class="text-reset-btn" data-filter-banner="All">Show All Gates</button>`
-              : `<span class="section-note">Select a gate to filter the gift shop</span>`
+              ? `<button type="button" class="text-reset-btn" data-filter-banner="All">View all banners</button>`
+              : `<span class="section-note">5 official labels</span>`
           }
         </div>
         <div class="banners-grid">
           ${STORE_BANNERS.map((b) => {
             const isSelected = activeBanner === b.name;
             return `
-              <button type="button" class="banner-ticket ${isSelected ? 'is-selected' : ''}" data-filter-banner="${escapeHtml(isSelected ? 'All' : b.name)}" style="--gate-accent:${b.accent}">
+              <button type="button" class="banner-ticket ${isSelected ? 'is-selected' : ''}" data-filter-banner="${escapeHtml(isSelected ? 'All' : b.name)}">
                 <span class="banner-code">${escapeHtml(b.code)}</span>
                 <strong class="banner-name">${escapeHtml(b.name)}</strong>
                 <span class="banner-tagline">${escapeHtml(b.tagline)}</span>
@@ -68,9 +68,9 @@ export function renderFilterBar(
 
       <div class="filter-controls">
         <label class="filter-field filter-search-field">
-          <span class="sr-only">Search catalog</span>
+          <span class="sr-only">Filter catalog</span>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="catalog-search" placeholder="Search title, film, SKU..." value="${escapeHtml(filters.search)}">
+          <input type="search" id="catalog-search" placeholder="Filter by title, film, SKU..." value="${escapeHtml(filters.search)}">
         </label>
 
         <label class="filter-field">
@@ -87,7 +87,7 @@ export function renderFilterBar(
         </label>
 
         <label class="filter-field">
-          <span class="field-caption">Availability</span>
+          <span class="field-caption">Status</span>
           <select id="filter-availability" aria-label="Filter by availability">
             ${AVAILABILITY_OPTIONS.map(
               (a) =>
@@ -99,10 +99,10 @@ export function renderFilterBar(
         <label class="filter-field">
           <span class="field-caption">Sort</span>
           <select id="filter-sort" aria-label="Sort drops">
-            <option value="featured" ${filters.sort === 'featured' ? 'selected' : ''}>Featured Queue</option>
-            <option value="low_stock" ${filters.sort === 'low_stock' ? 'selected' : ''}>Lowest Allocation</option>
-            <option value="price_asc" ${filters.sort === 'price_asc' ? 'selected' : ''}>Price: Low → High</option>
-            <option value="price_desc" ${filters.sort === 'price_desc' ? 'selected' : ''}>Price: High → Low</option>
+            <option value="featured" ${filters.sort === 'featured' ? 'selected' : ''}>Best sellers</option>
+            <option value="low_stock" ${filters.sort === 'low_stock' ? 'selected' : ''}>Lowest stock</option>
+            <option value="price_asc" ${filters.sort === 'price_asc' ? 'selected' : ''}>Price: low to high</option>
+            <option value="price_desc" ${filters.sort === 'price_desc' ? 'selected' : ''}>Price: high to low</option>
           </select>
         </label>
       </div>
@@ -110,11 +110,11 @@ export function renderFilterBar(
       <div class="filter-status-row">
         <span class="filter-count">
           Showing <strong>${resultCount}</strong> of <strong>${totalActiveCount}</strong> active drops
-          ${filters.banner !== 'All' ? ` &middot; Gate: <strong class="accent-txt">${escapeHtml(filters.banner)}</strong>` : ''}
+          ${filters.banner !== 'All' ? ` &middot; Banner: <strong class="accent-txt">${escapeHtml(filters.banner)}</strong>` : ''}
         </span>
         ${
           hasFilters
-            ? `<button type="button" class="reset-chip" id="reset-filters-btn">Clear Filters &times;</button>`
+            ? `<button type="button" class="reset-chip" id="reset-filters-btn">Clear all &times;</button>`
             : ''
         }
       </div>

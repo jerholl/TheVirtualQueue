@@ -136,13 +136,20 @@ function closeBagDrawer(): void {
 function syncBagBadge(): void {
   const totals = computeCartTotals(state.cart);
   const badge = document.getElementById('bag-count-badge');
+  const totalBadge = document.getElementById('bag-total-badge');
   const trigger = document.getElementById('bag-open-btn');
   if (badge) {
     badge.textContent = String(totals.itemCount);
     badge.classList.toggle('has-items', totals.itemCount > 0);
   }
+  if (totalBadge) {
+    totalBadge.textContent = formatMoney(totals.estimatedTotalCents);
+  }
   if (trigger) {
-    trigger.setAttribute('aria-label', `Open Queue Bag (${totals.itemCount} items)`);
+    trigger.setAttribute(
+      'aria-label',
+      `Open Queue Bag (${totals.itemCount} items, ${formatMoney(totals.estimatedTotalCents)})`
+    );
   }
 }
 
@@ -207,12 +214,36 @@ function renderOverlays(): void {
   bindOverlayForms();
 }
 
+function syncHeaderSearch(): void {
+  const headerInput = document.getElementById('header-search-input') as HTMLInputElement | null;
+  if (headerInput && headerInput.value !== state.filters.search) {
+    headerInput.value = state.filters.search;
+  }
+}
+
 function bindCatalogInputs(): void {
+  const headerForm = document.getElementById('header-search-form') as HTMLFormElement | null;
+  const headerInput = document.getElementById('header-search-input') as HTMLInputElement | null;
+  if (headerForm && headerInput && !headerForm.dataset.bound) {
+    headerForm.dataset.bound = '1';
+    headerInput.addEventListener('input', () => {
+      state.filters.search = headerInput.value;
+      renderCatalogSection();
+    });
+    headerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.filters.search = headerInput.value;
+      renderCatalogSection();
+      document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   const searchEl = document.getElementById('catalog-search') as HTMLInputElement | null;
   if (searchEl) {
     searchEl.addEventListener('input', () => {
       const pos = searchEl.selectionStart ?? searchEl.value.length;
       state.filters.search = searchEl.value;
+      syncHeaderSearch();
       renderCatalogSection();
       const refreshed = document.getElementById('catalog-search') as HTMLInputElement | null;
       if (refreshed) {
@@ -319,6 +350,7 @@ function resetFilters(): void {
     search: '',
     sort: 'featured'
   };
+  syncHeaderSearch();
   renderBannersSlot();
   renderCatalogSection();
 }
@@ -329,7 +361,7 @@ function renderApp(): void {
   const totals = computeCartTotals(state.cart);
 
   root.innerHTML = `
-    ${renderNavbar(totals.itemCount)}
+    ${renderNavbar(totals.itemCount, totals.estimatedTotalCents, state.filters.search)}
     <main>
       ${renderHeroDrop(heroDrop, activeDrops.length, archivedDrops.length)}
       <div id="banners-slot"></div>

@@ -164,15 +164,15 @@ function renderFormatShell(format            , colorway                , motif  
   // Audio / Digital Bundles
   return `
     <g transform="translate(200, 150)">
-      <rect x="-108" y="-74" width="174" height="156" rx="8" fill="${hex}" stroke="${accentHex}" stroke-opacity="0.65" stroke-width="2.2"/>
-      <rect x="44" y="-58" width="66" height="124" rx="8" fill="#0D0F15" stroke="${textHex}" stroke-opacity="0.28" stroke-width="1.5"/>
-      <text x="77" y="-26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.8" letter-spacing="1.2" fill="${accentHex}">DIGITAL</text>
-      <text x="77" y="-14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.8" letter-spacing="1.2" fill="${textHex}">PASS</text>
-      <line x1="56" y1="6" x2="98" y2="6" stroke="${accentHex}" stroke-dasharray="3 2"/>
-      <rect x="57" y="20" width="40" height="28" rx="3" fill="${accentHex}" fill-opacity="0.16" stroke="${accentHex}" stroke-width="1"/>
-      <text x="77" y="38" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="${textHex}">FLAC</text>
-      <g transform="translate(-21, 0) scale(0.95)">${emblem}</g>
-      <text x="-21" y="68" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.2" letter-spacing="1.6" fill="${textHex}" fill-opacity="0.65">${escapeHtml(sku)} • PHYSICAL + DIGITAL</text>
+      <rect x="-108" y="-74" width="174" height="156" rx="8" fill="${hex}" stroke="${accentHex}" stroke-opacity="0.7" stroke-width="2.2"/>
+      <rect x="48" y="-58" width="66" height="124" rx="8" fill="#182118" stroke="${textHex}" stroke-opacity="0.28" stroke-width="1.5"/>
+      <text x="81" y="-26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.8" letter-spacing="1.2" fill="${accentHex}">DIGITAL</text>
+      <text x="81" y="-14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.8" letter-spacing="1.2" fill="${textHex}">PASS</text>
+      <line x1="60" y1="6" x2="102" y2="6" stroke="${accentHex}" stroke-dasharray="3 2"/>
+      <rect x="61" y="20" width="40" height="28" rx="3" fill="${accentHex}" fill-opacity="0.2" stroke="${accentHex}" stroke-width="1"/>
+      <text x="81" y="38" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="${textHex}">FLAC</text>
+      <g transform="translate(-30, -4) scale(0.84)">${emblem}</g>
+      <text x="-30" y="64" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.6" letter-spacing="1.1" fill="${textHex}" fill-opacity="0.72">${escapeHtml(sku)} • AUDIO BUNDLE</text>
     </g>
   `;
 }
@@ -189,32 +189,32 @@ export function renderMerchArtwork(
   return `
     <svg class="merch-art-svg ${isArchive ? 'is-archived' : ''}" viewBox="0 0 400 300" role="img" aria-label="${escapeHtml(drop.artMotif)} ${escapeHtml(drop.format)} mockup in ${escapeHtml(colorway.label)}" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="glow-${uid}" cx="50%" cy="46%" r="58%">
-          <stop offset="0%" stop-color="${colorway.accentHex}" stop-opacity="${isArchive ? '0.1' : '0.26'}"/>
-          <stop offset="70%" stop-color="${colorway.hex}" stop-opacity="0.25"/>
-          <stop offset="100%" stop-color="#07080B" stop-opacity="1"/>
+        <radialGradient id="glow-${uid}" cx="50%" cy="46%" r="62%">
+          <stop offset="0%" stop-color="${isArchive ? '#E2E6DF' : '#FFFFFF'}" stop-opacity="0.95"/>
+          <stop offset="68%" stop-color="${isArchive ? '#E5E7E3' : '#EEF3EB'}" stop-opacity="1"/>
+          <stop offset="100%" stop-color="${isArchive ? '#D8DDD6' : '#E2EAE0'}" stop-opacity="1"/>
         </radialGradient>
         <pattern id="grid-${uid}" width="24" height="24" patternUnits="userSpaceOnUse">
           <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${gridColor}" stroke-opacity="0.06" stroke-width="0.8"/>
         </pattern>
       </defs>
-      <rect width="400" height="300" fill="#090B10"/>
       <rect width="400" height="300" fill="url(#glow-${uid})"/>
       <rect width="400" height="300" fill="url(#grid-${uid})"/>
+      <ellipse cx="200" cy="264" rx="92" ry="11" fill="#1F2E1A" fill-opacity="0.1"/>
       ${renderFormatShell(drop.format, colorway, drop.artMotif, drop.sku, drop.batchLabel)}
       ${
         compact
           ? ''
-          : `<g opacity="0.8">
-              <text x="18" y="24" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.8" fill="${colorway.textHex}" fill-opacity="0.58">${escapeHtml(drop.banner.toUpperCase())}</text>
-              <text x="382" y="284" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="1.4" fill="${colorway.accentHex}" fill-opacity="0.72">${escapeHtml(drop.format.toUpperCase())}</text>
+          : `<g opacity="0.85">
+              <text x="18" y="24" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.6" fill="#2E4427" fill-opacity="0.72">${escapeHtml(drop.banner.toUpperCase())}</text>
+              <text x="382" y="284" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.3" fill="#3F5A36" fill-opacity="0.78">${escapeHtml(drop.format.toUpperCase())}</text>
             </g>`
       }
       ${
         isArchive
-          ? `<g transform="translate(200,150) rotate(-14)">
-              <rect x="-112" y="-22" width="224" height="44" rx="4" fill="#0B0C10" fill-opacity="0.82" stroke="#9CA3AF" stroke-width="2.2" stroke-dasharray="6 4"/>
-              <text y="8" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="25" font-weight="800" letter-spacing="5" fill="#E5E7EB">RETIRED // VAULTED</text>
+          ? `<g transform="translate(200,150) rotate(-12)">
+              <rect x="-112" y="-22" width="224" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#52604D" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <text y="7" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" letter-spacing="3.5" fill="#2E4427">VAULTED // ARCHIVE</text>
             </g>`
           : ''
       }
