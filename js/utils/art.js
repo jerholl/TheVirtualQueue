@@ -1,5 +1,5 @@
                                                                                
-import { escapeHtml } from './format.js?v=76eb7d8e';
+import { escapeHtml } from './format.js?v=83a5e13c';
 
 function motifEmblem(motif        , accent        , ink        )         {
   switch (motif) {

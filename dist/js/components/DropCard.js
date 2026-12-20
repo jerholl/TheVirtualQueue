@@ -1,12 +1,12 @@
                                                    
-import { renderMerchArtwork } from '../utils/art.js?v=76eb7d8e';
+import { renderMerchArtwork } from '../utils/art.js?v=83a5e13c';
 import {
   escapeHtml,
   formatMoney,
   getAllocationPct,
   getFulfillmentShort,
   getStatusClass
-} from '../utils/format.js?v=76eb7d8e';
+} from '../utils/format.js?v=83a5e13c';
 
 export function renderDropCard(drop           )         {
   const defaultColorway = drop.colorways[0];

@@ -5,7 +5,7 @@ export function renderFooter(): string {
       <div class="shell footer-inner">
         <div class="footer-brand">
           <span class="brand-logo-pill footer-logo-pill">
-            <img src="/vq-logo-nav.png" alt="The Virtual Queue" class="footer-logo">
+            <img src="/vq-logo-moss.png" alt="The Virtual Queue" class="footer-logo">
           </span>
           <p>Timed-entry merch drops, collector relics, and archive releases for independent film, animation, and narrative worlds &mdash; powered by The Immortal Vault.</p>
           <div class="footer-banners-mini">

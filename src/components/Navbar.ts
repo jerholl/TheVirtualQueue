@@ -8,7 +8,7 @@ export function renderNavbar(cartCount: number, subtotalCents: number, searchVal
         <div class="header-inner">
           <a href="#top" class="brand-lockup" aria-label="The Virtual Queue Store Home">
             <span class="brand-logo-pill">
-              <img src="/vq-logo-nav.png" alt="The Virtual Queue" class="brand-logo">
+              <img src="/vq-logo-moss.png" alt="The Virtual Queue" class="brand-logo">
             </span>
           </a>
 

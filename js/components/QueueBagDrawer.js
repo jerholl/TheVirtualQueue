@@ -1,7 +1,7 @@
-import { CHECKOUT_CONFIG } from '../config/checkout.js?v=76eb7d8e';
+import { CHECKOUT_CONFIG } from '../config/checkout.js?v=83a5e13c';
                                                                      
-import { computeCartTotals } from '../utils/cart.js?v=76eb7d8e';
-import { escapeHtml, formatMoney, getFulfillmentShort } from '../utils/format.js?v=76eb7d8e';
+import { computeCartTotals } from '../utils/cart.js?v=83a5e13c';
+import { escapeHtml, formatMoney, getFulfillmentShort } from '../utils/format.js?v=83a5e13c';
 
                                                                    
 

@@ -1,5 +1,5 @@
-import { DROP_FORMATS } from '../data/merchDrops.js?v=76eb7d8e';
-import { escapeHtml, formatMoney } from '../utils/format.js?v=76eb7d8e';
+import { DROP_FORMATS } from '../data/merchDrops.js?v=83a5e13c';
+import { escapeHtml, formatMoney } from '../utils/format.js?v=83a5e13c';
 
 export function renderNavbar(cartCount        , subtotalCents        , searchValue = '')         {
   return `
@@ -8,7 +8,7 @@ export function renderNavbar(cartCount        , subtotalCents        , searchVal
         <div class="header-inner">
           <a href="#top" class="brand-lockup" aria-label="The Virtual Queue Store Home">
             <span class="brand-logo-pill">
-              <img src="/vq-logo-nav.png" alt="The Virtual Queue" class="brand-logo">
+              <img src="/vq-logo-moss.png" alt="The Virtual Queue" class="brand-logo">
             </span>
           </a>
 
